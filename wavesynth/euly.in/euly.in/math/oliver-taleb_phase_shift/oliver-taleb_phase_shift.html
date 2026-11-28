@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <!-- page information -->
+        <title>Oliver-Taleb Phase Shift</title>
+        
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        
+        <!-- stylesheets -->
+        <link rel="stylesheet" href="/files/ebgaramond.css"/>
+        
+        <link rel="stylesheet" href="index.css"/>
+        <link rel="stylesheet" href="mobile.css" media="screen and (max-width: 600px)"/>
+        <link rel="stylesheet" href="print.css" media="print"/>
+        
+        <!-- load katex -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous"/>
+        <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+        <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+        
+        <!-- load xregexp -->
+        <script src="https://unpkg.com/xregexp@5.1.1/xregexp-all.js" integrity="sha384-opR/7jjgUDqlS4cyWhv821TN9L8rfTof73hgiYh/vFqY9avo4gMmogjnHZ2AYVDz" crossorigin="anonymous"></script>
+    </head>
+    <body>
+        <!-- heading -->
+        <h1>Oliver-Taleb Phase Shift</h1>
+        <align-right><small><i>Euly Oliver, Loïc Taleb</i></small></align-right>
+        
+        <!-- definition -->
+        <h2 class="definition-header"><i><b-heavy>Definition</b-heavy></i></h2>
+        <div class="bottom-padding">
+            <div class="bottom-padding"><katex-area class="definition">\phaseshift\alpha f(x) = {1/2\pi} \int_{-\infty}^\infty\!\hat f(\xi) e^{i\xi x}e^{-i\sgn\(\xi\)\alpha}\,d\xi</katex-area></div>
+            <div class="bottom-padding"><small><katex-area>\hat f(\xi) =\int_{-\infty}^{\infty}\!f(t) e^{-i\xi t}\,dt</katex-area></small></div>
+            <div class="bottom-padding"><small><katex-area>\sgn\(x\)=\begin{cases}-1&\text{if }x\lt0\\\ \,0&\text{if }x=0\\\ \,1&\text{if }x\gt0\end{cases}</katex-area></small></div>
+        </div>
+        <h2 class="definition-alt-header"><i><b-heavy>Alt Definition</b-heavy></i></h2>
+        <div class="bottom-padding">
+            <div class="bottom-padding"><small><katex-area class="definition-alt">\phaseshift{\alpha}f = \FT^{-1}(\xi\mapsto\FT\!f(\xi)e^{-i\sgn\(\xi\)\alpha})</katex-area></small></div>
+            <div class="bottom-padding"><small><small><katex-area>\FT(f)(\xi) = \int_{-\infty}^{\infty}\!f(x) e^{-i\xi x}\,dx</katex-area></small></small></div>
+            <div class="bottom-padding"><small><small><katex-area>\FT^{-1}(f)(x) = {1/2\pi}\int_{-\infty}^{\infty}\!f(\xi) e^{i\xi x}\,d\xi</katex-area></small></small></div>
+            <div class="bottom-padding"><small><small><katex-area>\sgn\(x\)=\begin{cases}-1&\text{if }x\lt0\\\ \,0&\text{if }x=0\\\ \,1&\text{if }x\gt0\end{cases}</katex-area></small></small></div>
+        </div>
+        
+        <!-- properties section -->
+        <h2><i><b-heavy>Properties</b-heavy></i></h2>
+        
+        <details>
+            <summary>
+                <span class="summary-caption"><b>Identity:</b></span>
+                <small><katex-area>\phaseshift{2\pi n} f(x) = f(x)</katex-area></small>
+            </summary>
+            <div><small><i><b>Proof:</b> Euly</i></small></div>
+            <katex-area indent>
+                \begin{aligned}
+                    \phaseshift{2\pi n} f(x) &= {1/2\pi} \int_{-\infty}^\infty\!\hat f\(\xi\)\,e^{i\xi x}e^{-i\sgn\(\xi\)\,2\pi n}\,d\xi
+                    &= {1/2\pi} \int_{-\infty}^\infty\!\hat f\(\xi\)\,e^{i\xi x}e^{-i\sgn\(\xi\)}(e^{2\pi})^n\,d\xi
+                    &= {1/2\pi} \int_{-\infty}^\infty\!\hat f\(\xi\)\,e^{i\xi x}e^{-i\sgn\(\xi\)}(1)^n\,d\xi
+                    &= {1/2\pi} \int_{-\infty}^\infty\!\hat f\(\xi\)\,e^{i\xi x}e^{-i\sgn\(\xi\)}\,d\xi
+                    &= f(x)
+                \end{aligned}
+                {}
+                n\in\Z
+            </katex-area>
+            <br/>
+            <br/>
+            <br/>
+        </details>
+        
+        <details>
+            <summary>
+                <span class="summary-caption"><b>Additivity:</b></span>
+                <small><katex-area>\phaseshift\alpha ({f+g})(x)=\phaseshift\alpha f(x)+\phaseshift\alpha g(x)</katex-area></small>
+            </summary>
+            <div><small><i><b>Proof:</b> Euly</i></small></div>
+            <katex-area indent>
+                \begin{aligned}
+                    \phaseshift\alpha ({f+g})(x) &\overset{\*^1}= {1/2\pi} \int_{-\infty}^\infty\!(\hat f\(\xi\)+\hat g\(\xi\))e^{i\xi x}e^{-i\sgn\(\xi\)\alpha}\,d\xi
+                    &= {1/2\pi} \int_{-\infty}^\infty\!\hat f\(\xi\)\,e^{i\xi x}e^{-i\sgn\(\xi\)\alpha}+\hat g\(\xi\)\ e^{i\xi x}e^{-i\sgn\(\xi\)\alpha}\,d\xi
+                    &= {1/2\pi} \int_{-\infty}^\infty\!\hat f\(\xi\)\,e^{i\xi x}e^{-i\sgn\(\xi\)\alpha}\,d\xi+{1/2\pi} \int_{-\infty}^\infty\!\hat g\(\xi\)\ e^{i\xi x}e^{-i\sgn\(\xi\)\alpha}\,d\xi
+                    &= \phaseshift\alpha f(x)+\phaseshift\alpha g(x)
+                \end{aligned}
+            </katex-area>
+            <br/>
+            <br/>
+            <div class="footnote">
+                <katex-area>\*^1\ \ </katex-area><i>Implied by linearity of Fourier transform.</i>
+            </div>
+            <br/>
+        </details>
+        
+        <details>
+            <summary>
+                <span class="summary-caption"><b>Homogeneity:</b></span>
+                <small><katex-area>\phaseshift\alpha c*\!f\(x\) = c*\phaseshift\alpha f\(x\)</katex-area></small>
+            </summary>
+            <div><small><i><b>Proof:</b> Euly</i></small></div>
+            <katex-area indent>
+                \begin{aligned}
+                    \phaseshift\alpha c*\!f\(x\) &\overset{\*^1}= {1/2\pi} \int_{-\infty}^\infty\!c*\!\hat f\(\xi\)\,e^{i\xi x}e^{-i\sgn\(\xi\)\alpha}\,d\xi
+                    &= c*{1/2\pi} \int_{-\infty}^\infty\!\hat f\(\xi\)\,e^{i\xi x}e^{-i\sgn\(\xi\)\alpha}\,d\xi
+                    &= c*\phaseshift\alpha f\(x\)
+                \end{aligned}
+            </katex-area>
+            <br/>
+            <br/>
+            <div class="footnote">
+                <katex-area>\*^1\ \ </katex-area><i>Implied by linearity of Fourier transform.</i>
+            </div>
+            <br/>
+        </details>
+        
+        <details>
+            <summary>
+                <span class="summary-caption"><b>Linearity of Composition:</b></span>
+                <small><katex-area>\phaseshift{\alpha} \phaseshift{\beta} f\(x\) = \phaseshift{\alpha+\beta} \!f\(x\)</katex-area></small>
+            </summary>
+            <div><small><i><b>Proof:</b> Euly</i></small></div>
+            <katex-area indent>
+                \begin{aligned}
+                    \phaseshift{\alpha}\phaseshift{\beta}f &= \FT^{-1}(\xi\mapsto\FT\Big\(\phaseshift{\beta}f\Big\)(\xi)*e^{-i\sgn\(\xi\)\alpha})
+                    &= \FT^{-1}(\xi\mapsto\FT\FT^{-1}(\zeta\mapsto\FT(f)*e^{-i\sgn\(\zeta\)\beta})(\xi)*e^{-i\sgn\(\xi\)\alpha})
+                    &= \FT^{-1}(\xi\mapsto\FT(f)*e^{-i\sgn\(\xi\)\beta}*e^{-i\sgn\(\xi\)\alpha})
+                    &= \FT^{-1}(\xi\mapsto\FT(f)*e^{-i\sgn\(\xi\)\beta-i\sgn\(\xi\)\alpha})
+                    &= \FT^{-1}(\xi\mapsto\FT(f)*e^{-i\sgn\(\xi\)\(\alpha+\beta\)})
+                    &= \phaseshift{\alpha+\beta}f
+                \end{aligned}
+            </katex-area>
+            <br/>
+            <br/>
+            <br/>
+        </details>
+        
+        <details>
+            <summary>
+                <span class="summary-caption"><b>Inverse:</b></span>
+                <small><katex-area>\phaseshift\alpha {}^{-1}=\phaseshift{-\alpha} </katex-area></small>
+            </summary>
+            <div><small><i><b>Proof:</b> Euly</i></small></div>
+            <katex-area indent>
+                \begin{aligned}
+                    \phaseshift\alpha f &= \FT ^{-1}\Big\(\xi\mapsto\FT f\(\xi\)*e^{-i\sgn\(\xi\)\alpha}\Big\)
+                    \FT\Big\(\phaseshift\alpha f\Big\) &= \FT\FT ^{-1}\Big\(\xi\mapsto\FT f\(\xi\)*e^{-i\sgn\(\xi\)\alpha}\Big\)
+                    \FT\Big\(\phaseshift\alpha f\Big\) &= \xi\mapsto\FT f\(\xi\)*e^{-i\sgn\(\xi\)\alpha}
+                    \xi\mapsto\FT\Big\(\phaseshift\alpha f\Big\)\(\xi\)*e^{-i\sgn\(\xi\)\(-\alpha\)} &= \xi\mapsto\FT f\(\xi\)*e^{-i\sgn\(\xi\)\alpha}*e^{-i\sgn\(\xi\)\(-\alpha)}
+                    \xi\mapsto\FT\Big\(\phaseshift\alpha f\Big\)\(\xi\)*e^{-i\sgn\(\xi\)\(-\alpha\)} &= \FT f
+                    \FT ^{-1}\bigg\(\xi\mapsto\FT\Big\(\phaseshift\alpha f\Big\)\(\xi\)*e^{-i\sgn\(\xi\)\(-\alpha\)}\!\bigg\) &= \FT ^{-1}\FT f
+                    \phaseshift{-\alpha} \Big\(\phaseshift\alpha f\Big\) &= f\qquad\text{let }\beta=-\alpha
+                    \phaseshift{-\beta} \Big\(\phaseshift{\beta} f\Big\) &= f
+                    \phaseshift{-\(-\alpha\)} \Big\(\phaseshift{-\alpha} f\Big\) &= f
+                    \phaseshift{\alpha} \Big\(\phaseshift{-\alpha} f\Big\) &= f
+                    \phaseshift{-\alpha}  &= \phaseshift\alpha {}^{-1}
+                \end{aligned}
+            </katex-area>
+            <br/>
+            <br/>
+            <br/>
+        </details>
+        
+        <details>
+            <summary>
+                <span class="summary-caption"><b>Identity:</b></span>
+                <small><katex-area>\phaseshift{\pi} f\(x)=-f\(x)</katex-area></small>
+            </summary>
+            <div><small><i><b>Proof:</b> Euly</i></small></div>
+            <katex-area indent>
+                \begin{aligned}
+                    \phaseshift\pi f\(x\) &= {1/2\pi} \int_{-\infty}^\infty\!\hat f\(\xi\)\,e^{i\xi x}e^{-i\sgn\(\xi\)\pi}\,d\xi
+                    &= {1/2\pi}(\int_{-\infty}^0\!\hat f\(\xi\)\,e^{i\xi x}e^{i\pi}\,d\xi + \int_0^\infty\!\hat f\(\xi\)\,e^{i\xi x}e^{-i\pi}\,d\xi)
+                    &= {1/2\pi}(\int_{-\infty}^0\!\hat f\(\xi\)\,e^{i\xi x}(-1)\,d\xi + \int_0^\infty\!\hat f\(\xi\)\,e^{i\xi x}(-1)\,d\xi)
+                    &= -{1/2\pi}(\int_{-\infty}^0\!\hat f\(\xi\)\,e^{i\xi x}\,d\xi + \int_0^\infty\!\hat f\(\xi\)\,e^{i\xi x}\,d\xi)
+                    &= -{1/2\pi}\int_{-\infty}^\infty\!\hat f\(\xi\)\,e^{i\xi x}\,d\xi
+                    &= -f(x)
+                \end{aligned}
+            </katex-area>
+            <br/>
+            <br/>
+            <br/>
+        </details>
+            
+        <details>
+            <summary>
+                <span class="summary-caption"><b>Lemma:</b></span>
+                <small><small><katex-area>\phaseshift\alpha f\(x) = {1/2\pi}\!(e^{i\alpha}\!\int_{-\infty}^0\hat f\(\xi\) \ e^{i\xi x} \ d\xi+e^{-i\alpha}\!\int_0^\infty\hat f\(\xi\) \ e^{i\xi x} \ d\xi)</katex-area></small></small>
+            </summary>
+            <div><small><i><b>Proof:</b> Loïc</i></small></div>
+            <katex-area indent>
+                \begin{aligned}
+                    \phaseshift\alpha f\(x) &= {1/2\pi}\int_{-\infty}^{\infty}\hat f\(\xi\) \ e^{-i\sgn\(\xi\)\alpha} e^{i\xi x} \ d\xi
+                    &= {1/2\pi}\!(\int_{-\infty}^0\hat f\(\xi\) \ e^{i\alpha}e^{i\xi x} \ d\xi+\!\int_0^\infty\hat f\(\xi\) \ e^{-i\alpha}e^{i\xi x} \ d\xi)
+                    &= {1/2\pi}\!(e^{i\alpha}\!\int_{-\infty}^0\hat f\(\xi\) \ e^{i\xi x} \ d\xi+e^{-i\alpha}\!\int_0^\infty\hat f\(\xi\) \ e^{i\xi x} \ d\xi)
+                \end{aligned}
+            </katex-area>
+            <br/>
+            <br/>
+            <br/>
+        </details>
+        
+        <details>
+            <summary>
+                <span class="summary-caption"><b>Identity:</b></span>
+                <small><katex-area>\phaseshift{\alpha} f\(x)+\phaseshift{-\alpha} f\(x)=2\cos(\alpha)f\(x)</katex-area></small>
+            </summary>
+            <div><small><i><b>Proof:</b> Loïc</i></small></div>
+            <katex-area indent>
+                \begin{aligned}
+                    \phaseshift\alpha f\(x) &= {1/2\pi}\!(e^{i\alpha}\!\int_{-\infty}^0\hat f\(\xi\) \ e^{i\xi x} \ d\xi+e^{-i\alpha}\!\int_0^\infty\hat f\(\xi\) \ e^{i\xi x} \ d\xi)
+                    \phaseshift{-\alpha} f\(x) &= {1/2\pi}\!(e^{-i\alpha}\!\int_{-\infty}^0\hat f\(\xi\) \ e^{i\xi x} \ d\xi+e^{i\alpha}\!\int_0^\infty\hat f\(\xi\) \ e^{i\xi x} \ d\xi)
+                \end{aligned}
+                \begin{aligned}
+                    \phaseshift{\alpha} f\(x)+\phaseshift{-\alpha} f\(x) &= {1/2\pi}\!(e^{i\alpha}\!\int_{-\infty}^0\hat f\(\xi\) \ e^{i\xi x} \ d\xi+e^{-i\alpha}\!\int_0^\infty\hat f\(\xi\) \ e^{i\xi x} \ d\xi)
+                    & \ \ \ \ \ + {1/2\pi}\!(e^{-i\alpha}\!\int_{-\infty}^0\hat f\(\xi\) \ e^{i\xi x} \ d\xi+e^{i\alpha}\!\int_0^\infty\hat f\(\xi\) \ e^{i\xi x} \ d\xi)
+                    &= {1/2\pi}\!((e^{i\alpha}\!+\!e^{-i\alpha})\!\int_{-\infty}^0\hat f\(\xi\) \ e^{i\xi x} \ d\xi+(e^{i\alpha}\!+\!e^{-i\alpha})\!\int_0^\infty\hat f\(\xi\) \ e^{i\xi x} \ d\xi)
+                    &= {e^{i\alpha}+e^{-i\alpha}/2\pi}\!(\int_{-\infty}^0\hat f\(\xi\) \ e^{i\xi x} \ d\xi+\int_0^\infty\hat f\(\xi\) \ e^{i\xi x} \ d\xi)
+                    &\overset{\*^1}= {\cos(\alpha)/\pi}\int_{-\infty}^{\infty}\hat f\(\xi\) \ e^{i\xi x} \ d\xi
+                    &= 2\cos(\alpha)f\(x)
+                \end{aligned}
+            </katex-area>
+            <br/>
+            <br/>
+            <div class="footnote">
+                <katex-area>\*^1\ \ </katex-area><i>Identity: </i><small><small><katex-area>{e^{i\alpha}+e^{-i\alpha}/2}=\cos(\alpha)</katex-area></small></small>
+            </div>
+            <br/>
+        </details>
+        
+        <details>
+            <summary>
+                <span class="summary-caption"><b>Identity:</b></span>
+                <small><katex-area>\phaseshift{\alpha} f\(x\)-\phaseshift{-\alpha} f\(x\) = 2\sin(\alpha) \phaseshift{\pi/2} f\(x\)</katex-area></small>
+            </summary>
+            <div><small><i><b>Proof:</b> Loïc</i></small></div>
+            <katex-area indent>
+                \begin{aligned}
+                    \phaseshift\alpha f\(x) &= {1/2\pi}\!(e^{i\alpha}\!\int_{-\infty}^0\hat f\(\xi\) \ e^{i\xi x} \ d\xi+e^{-i\alpha}\!\int_0^\infty\hat f\(\xi\) \ e^{i\xi x} \ d\xi)
+                    -\phaseshift{-\alpha} f\(x) &= {1/2\pi}\!(-e^{-i\alpha}\!\int_{-\infty}^0\hat f\(\xi\) \ e^{i\xi x} \ d\xi-e^{i\alpha}\!\int_0^\infty\hat f\(\xi\) \ e^{i\xi x} \ d\xi)
+                \end{aligned}
+                \begin{aligned}
+                    \phaseshift{\alpha} f\(x\)-\phaseshift{-\alpha} f\(x\) &= {1/2\pi} \! ((e^{i\alpha}-e^{-i\alpha})\int_{-\infty}^{0}\hat f\(\xi\)\,e^{i\xi x}\,d\xi + (e^{-i\alpha}-e^{i\alpha})\int_{0}^{\infty}\hat f\(\xi\)\,e^{i\xi x}\,d\xi)
+                    &= {e^{i\alpha}-e^{-i\alpha}/2\pi} \! (\int_{-\infty}^{0}\hat f\(\xi\)\,e^{i\xi x}\,d\xi - \int_{0}^{\infty}\hat f\(\xi\)\,e^{i\xi x}\,d\xi)
+                    &\overset{\*^1}= {i\sin(\alpha)/\pi} \! (\int_{-\infty}^{0}\hat f\(\xi\)\,e^{i\xi x}\,d\xi - \int_{0}^{\infty}\hat f\(\xi\)\,e^{i\xi x}\,d\xi)
+                    &= {\sin(\alpha)/\pi} \! (\int_{-\infty}^{0}\hat f\(\xi\)\,e^{i\xi x}e^{i{\pi/2}}\,d\xi + \int_{0}^{\infty}\hat f\(\xi\)\,e^{i\xi x}e^{-i{\pi/2}}\,d\xi)
+                    &= {\sin(\alpha)/\pi} \int_{-\infty}^{\infty}\hat f\(\xi\)\,e^{i\xi x}e^{-i\sgn\(\xi\){\pi/2}}\,d\xi
+                    &= 2\sin(\alpha) \phaseshift{\pi/2} f\(x\)
+                \end{aligned}
+            </katex-area>
+            <br/>
+            <br/>
+            <div class="footnote">
+                <katex-area>\*^1\ \ </katex-area><i>Identity: </i><small><small><katex-area>{e^{i\alpha}-e^{-i\alpha}/2}=i\sin(\alpha)</katex-area></small></small>
+            </div>
+            <br/>
+        </details>
+        
+        <details>
+            <summary>
+                <span class="summary-caption"><b>Identity:</b></span>
+                <small><katex-area>\phaseshift{\alpha} f\(x\) = \cos(\alpha)f\(x\) + \sin(\alpha) \phaseshift{\pi/2} f\(x\)</katex-area></small>
+            </summary>
+            <div><small><i><b>Proof:</b> Loïc</i></small></div>
+            <katex-area indent>
+                \begin{aligned}
+                    \phaseshift{\alpha} f\(x\) &= {\phaseshift{\alpha} f\(x\)+\phaseshift{\alpha} f\(x\) / 2} + 0
+                    &= {\phaseshift{\alpha} f\(x\)+\phaseshift{\alpha} f\(x\) / 2} + {\phaseshift{-\alpha} f\(x\)-\phaseshift{-\alpha} f\(x\) / 2}
+                    &= {\phaseshift{\alpha} f\(x\)+\phaseshift{-\alpha} f\(x\) + \phaseshift{\alpha} f\(x\)-\phaseshift{-\alpha} f\(x\) / 2}
+                    &= {2\cos(\alpha)f\(x\) + 2\sin(\alpha) \phaseshift{\pi/2} f\(x\) / 2}
+                    &= \cos(\alpha)f\(x\) + \sin(\alpha) \phaseshift{\pi/2} f\(x\)
+                \end{aligned}
+            </katex-area>
+            <br/>
+            <br/>
+            <br/>
+        </details>
+        
+        <details>
+            <summary>
+                <span class="summary-caption"><b>Lemma:</b></span>
+                <small><katex-area>\phaseshift{\pi/2} f\(x\) = -\phaseshift{-{\pi/2}} f\(x\)</katex-area></small>
+            </summary>
+            <div><small><i><b>Proof:</b> Euly</i></small></div>
+            <katex-area indent>
+                \begin{aligned}
+                    \sin(\alpha) \phaseshift{\pi/2} f\(x\) &= {\sin(\alpha)/2\pi} \! (\int_{-\infty}^{0}\hat f\(\xi\)\,e^{i\xi x}e^{i{\pi/2}}\,d\xi + \int_{0}^{\infty}\hat f\(\xi\)\,e^{i\xi x}e^{-i{\pi/2}}\,d\xi)
+                    &= -{\sin(\alpha)/2\pi} \! (\int_{-\infty}^{0}\hat f\(\xi\)\,e^{i\xi x}e^{i{\pi/2}}e^{-i\pi}\,d\xi + \int_{0}^{\infty}\hat f\(\xi\)\,e^{i\xi x}e^{-i{\pi/2}}e^{i\pi}\,d\xi)
+                    &= -{\sin(\alpha)/2\pi} \int_{-\infty}^{\infty}\hat f\(\xi\)\,e^{i\xi x}e^{-i\sgn\(\xi\){\pi/2}}e^{i\sgn\(\xi\)\pi}\,d\xi
+                    &= -{\sin(\alpha)/2\pi} \int_{-\infty}^{\infty}\hat f\(\xi\)\,e^{i\xi x}e^{-i\sgn\(\xi\)\,({\pi/2}-\pi)}\,d\xi
+                    &= -{\sin(\alpha)/2\pi} \int_{-\infty}^{\infty}\hat f\(\xi\)\,e^{i\xi x}e^{-i\sgn\(\xi\)\,(-{\pi/2})}\,d\xi
+                    \sin(\alpha) \phaseshift{\pi/2} f\(x\) &= -\sin(\alpha) \phaseshift{-{\pi/2}} f\(x\)
+                    \phaseshift{\pi/2} f\(x\) &= -\phaseshift{-{\pi/2}} f\(x\)
+                \end{aligned}
+            </katex-area>
+            <br/>
+            <br/>
+            <br/>
+        </details>
+        
+        <details>
+            <summary>
+                <span class="summary-caption"><b>Linearity of Composition:</b></span>
+                <small><katex-area>\phaseshift{\alpha} \phaseshift{\beta} f\(x\) = \phaseshift{\alpha+\beta} \!f\(x\)</katex-area></small>
+            </summary>
+            <div><small><i><b>Proof:</b> Euly</i></small></div>
+            <katex-area indent>
+                \begin{aligned}
+                    \phaseshift{\alpha}  \phaseshift{\beta} f\(x\) &= \cos(\alpha)\phaseshift{\beta} f\(x\) + \sin(\alpha) \phaseshift{\pi/2} \phaseshift{\beta} f\(x\)
+                    &= \cos\(\alpha\)\!(\cos\(\beta\)f\(x\)+\sin(\beta)\phaseshift{\pi/2} f\(x\)) + \sin(\alpha) \phaseshift{\pi/2} \!(\cos(\beta)f\(x\)-\sin(\beta)\phaseshift{-{\pi/2}} \!f\(x\))
+                    &= \cos(\alpha)\cos\(\beta\)f\(x\)+\cos(\alpha)\sin(\beta)\phaseshift{\pi/2} f\(x\) + \sin(\alpha)\cos(\beta)\phaseshift{\pi/2} f\(x\)-\sin(\alpha)\sin(\beta)\phaseshift{\pi/2} \phaseshift{-{\pi/2}} \!f\(x\)
+                    &= \cos(\alpha)\cos\(\beta\)f\(x\)+\cos(\alpha)\sin(\beta)\phaseshift{\pi/2} f\(x\) + \sin(\alpha)\cos(\beta)\phaseshift{\pi/2} f\(x\)-\sin(\alpha)\sin\(\beta\)f\(x\)
+                    &= \Big\(\!\cos(\alpha)\cos\(\beta\)-\sin(\alpha)\sin\(\beta\)\Big\)f\(x\) + \Big\(\!\cos\(\alpha\)\sin\(\beta\)+\sin\(\alpha\)\cos\(\beta\)\Big\)\phaseshift{\pi/2} f\(x\)
+                    &\overset{\!\!\!\*^1\*^2\!\!\!}= \cos(\alpha+\beta)f\(x\) + \sin(\alpha+\beta)\phaseshift{\pi/2} f\(x\)
+                    &= \phaseshift{\alpha+\beta} \!f\(x\)
+                \end{aligned}
+            </katex-area>
+            <br/>
+            <br/>
+            <div class="footnote">
+                <katex-area>\*^1\ \ </katex-area><i>Identity: </i><small><katex-area>\cos(x)\cos(y)-\sin(x)\sin(y)=\cos(x+y)</katex-area></small><br/>
+                <katex-area>\*^2\ \ </katex-area><i>Identity: </i><small><katex-area>\cos(x)\sin(y)+\sin(x)\cos(y)=\sin(x+y)</katex-area></small>
+            </div>
+            <br/>
+        </details>
+        
+        <!-- main script -->
+        <script defer src="index.js"></script>
+    </body>
+</html>
